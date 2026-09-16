@@ -238,7 +238,7 @@ export const content = {
       alt: "Terraza de madera con hamacas rodeada de vegetación tropical",
     },
     seasonal: {
-      eyebrow: "A la vuelta de la esquina",
+      eyebrow: "Proximamente",
       title: "Xantolo",
       body: [
         "Xantolo viene del náhuatl y tiene raíces prehispánicas: se cree que en estas fechas las almas de los difuntos regresan al mundo de los vivos para convivir de nuevo con sus seres queridos. Veladoras, copal y flor de cempasúchil llenan el aire para recibirlas.",
@@ -483,7 +483,7 @@ export const content = {
       alt: "Wooden terrace with hammocks surrounded by tropical greenery",
     },
     seasonal: {
-      eyebrow: "What's just around the corner",
+      eyebrow: "Coming soon",
       title: "Xantolo",
       body: [
         "Xantolo comes from Nahuatl and has pre-Hispanic roots: it's believed that during these days the souls of the departed return to the world of the living to be with their loved ones once again. Candles, copal incense, and marigold flowers fill the air to welcome them.",
