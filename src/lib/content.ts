@@ -238,14 +238,14 @@ export const content = {
       alt: "Terraza de madera con hamacas rodeada de vegetación tropical",
     },
     seasonal: {
-      eyebrow: "Proximamente",
-      title: "Xantolo",
+      eyebrow: "Un fin de año sin prisa",
+      title: "Fin de año",
       body: [
-        "Xantolo viene del náhuatl y tiene raíces prehispánicas: se cree que en estas fechas las almas de los difuntos regresan al mundo de los vivos para convivir de nuevo con sus seres queridos. Veladoras, copal y flor de cempasúchil llenan el aire para recibirlas.",
-        "Las comparsas bailan con máscaras artesanales, y los altares se llenan de ofrendas para los que se fueron. Quilas es un buen lugar para vivir esta tradición, rodeado de naturaleza, pero a minutos de donde sigue tan viva como siempre.",
+        "Despierta en una mañana fresca de Navidad entre las montañas, con el canto de los pájaros y el aroma a café recién hecho y pan huasteco. Al mediodía, la parrilla se convierte en el punto de encuentro para disfrutar en familia.",
+        "Cuando cae la noche y baja el frío, encendemos el fogatero para compartir bombones bajo las estrellas.",
       ],
-      dates: "31 Oct - 2 Nov",
-      alt: "Foto de la temporada de Xantolo",
+      dates: "",
+      alt: "Imagen de fogatero",
     },
     contact: {
       eyebrow: "Contacto",
@@ -483,14 +483,14 @@ export const content = {
       alt: "Wooden terrace with hammocks surrounded by tropical greenery",
     },
     seasonal: {
-      eyebrow: "Coming soon",
-      title: "Xantolo",
+      eyebrow: "Year's end",
+      title: "A slow end to the year",
       body: [
-        "Xantolo comes from Nahuatl and has pre-Hispanic roots: it's believed that during these days the souls of the departed return to the world of the living to be with their loved ones once again. Candles, copal incense, and marigold flowers fill the air to welcome them.",
-        "Comparsas dance in handcrafted masks, and altars fill with offerings for those who have passed. Quilas is a good place to experience this tradition, surrounded by nature, just minutes from where it's still as alive as ever.",
+        "Wake up to a crisp Christmas morning in the mountains, with birdsong and the aroma of freshly brewed coffee and Huasteca-style bread. At midday, the grill becomes the gathering place for enjoying time together as a family.",
+        "When night falls and the air turns cold, we light the fire pit to share marshmallows under the stars.",
       ],
-      dates: "Oct 31 - Nov 2",
-      alt: "Photo of the Xantolo season",
+      dates: "",
+      alt: "Fire pit at night",
     },
     contact: {
       eyebrow: "Contact",
