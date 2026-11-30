@@ -3,7 +3,6 @@
  * TODO: reemplazar con la información real antes de publicar.
  */
 export const site = {
-  name: "Quilas",
   // Número en formato internacional sin signos, para el enlace de WhatsApp.
   whatsapp: "5214833600114",
   // Número para mostrar y para el enlace tel:

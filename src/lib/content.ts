@@ -98,7 +98,6 @@ export const content = {
       subtitle:
         "Un respiro para ti, rodeado de naturaleza, en el corazón de la Huasteca Potosina.",
       primary: "Reserva",
-      secondary: "Ver atractivos cercanos",
       alt: "Cabañas de madera del hotel Quilas rodeadas de naturaleza al atardecer",
     },
     rooms: {
@@ -255,7 +254,6 @@ export const content = {
       airbnb: "Reservar en Airbnb",
       facebook: "Facebook",
       address: "Dirección",
-      directions: "Cómo llegar",
       openMaps: "Abrir en Google Maps",
       openWaze: "Abrir en Waze",
       call: "Llamar",
@@ -343,7 +341,6 @@ export const content = {
       subtitle:
         "A moment to breathe, surrounded by nature, in the heart of the Huasteca Potosina.",
       primary: "Book",
-      secondary: "See nearby attractions",
       alt: "Wooden cabins of Quilas hotel surrounded by nature at sunset",
     },
     rooms: {
@@ -500,7 +497,6 @@ export const content = {
       airbnb: "Book on Airbnb",
       facebook: "Facebook",
       address: "Address",
-      directions: "Get directions",
       openMaps: "Open in Google Maps",
       openWaze: "Open in Waze",
       call: "Call",

@@ -9,7 +9,8 @@ import type { Content } from "@/lib/content";
  *   - Texto (eyebrow, título, párrafos, fechas, alt): edítalo en content.ts → `seasonal`.
  *   - Video: pon el nuevo en src/assets/temporada.mp4 (mismo nombre). Se
  *     reproduce en bucle, sin sonido ni controles, y solo mientras la sección
- *     está en pantalla. Conviene que sea corto (5–15 s) y ligero (< ~5 MB).
+ *     está en pantalla; no se descarga hasta que la sección está cerca.
+ *     Conviene que sea corto (5–15 s) y ligero (< ~5 MB).
  *   - Foto: src/assets/temporada.jpg (mismo nombre). Si hay video, la foto se
  *     usa como poster (lo que se ve mientras carga) y como respaldo para
  *     quien tiene activado "reducir movimiento". Si no hay video, se muestra
@@ -52,29 +53,49 @@ export function Seasonal({ t }: { t: Content }) {
   }, []);
 
   const showVideo = Boolean(seasonalVideo) && allowVideo;
+  // El video no se descarga hasta que la sección se acerca a la pantalla
+  // (sin `src` el navegador no baja nada, aunque tenga autoPlay).
+  const [loadVideo, setLoadVideo] = useState(false);
+  const [visible, setVisible] = useState(false);
 
-  // Reproducir solo cuando la sección está visible; pausar al salir.
   useEffect(() => {
-    const video = videoRef.current;
     const section = sectionRef.current;
-    if (!showVideo || !video || !section) return;
+    if (!showVideo || !section) return;
 
-    // React no siempre escribe `muted` en el HTML; sin él iOS bloquea el autoplay.
-    video.muted = true;
-
-    const observer = new IntersectionObserver(
+    // Empieza a descargar ~600 px antes de llegar a la sección (una sola vez).
+    const loader = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) {
-          video.play().catch(() => {});
-        } else {
-          video.pause();
+          setLoadVideo(true);
+          loader.disconnect();
         }
       },
+      { rootMargin: "600px 0px" },
+    );
+    // Reproduce solo con la sección visible (umbral 0.25); pausa al salir.
+    const player = new IntersectionObserver(
+      ([entry]) => setVisible(Boolean(entry?.isIntersecting)),
       { threshold: 0.25 },
     );
-    observer.observe(section);
-    return () => observer.disconnect();
+    loader.observe(section);
+    player.observe(section);
+    return () => {
+      loader.disconnect();
+      player.disconnect();
+    };
   }, [showVideo]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    // React no siempre escribe `muted` en el HTML; sin él iOS bloquea el autoplay.
+    video.muted = true;
+    if (loadVideo && visible) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }, [showVideo, loadVideo, visible]);
 
   return (
     <section
@@ -108,7 +129,7 @@ export function Seasonal({ t }: { t: Content }) {
             {showVideo ? (
               <video
                 ref={videoRef}
-                src={seasonalVideo}
+                src={loadVideo ? seasonalVideo : undefined}
                 poster={seasonalImage}
                 aria-label={t.seasonal.alt}
                 autoPlay
