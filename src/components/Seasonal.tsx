@@ -1,20 +1,87 @@
+import { useEffect, useRef, useState } from "react";
 import type { Content } from "@/lib/content";
-import seasonalImage from "@/assets/temporada.jpg";
 
 /**
  * Sección de temporada (Xantolo, Navidad, etc.). Mismo patrón apilado que
- * About.tsx: texto centrado arriba, foto a todo el ancho abajo.
+ * About.tsx: texto centrado arriba, video (o foto) a todo el ancho abajo.
  *
  * PARA CAMBIAR DE FESTIVIDAD:
- *   - Texto (eyebrow, título, párrafos, fechas): edítalo en content.ts → `seasonal`.
- *   - Foto: reemplaza src/assets/temporada.jpg por la nueva (mismo nombre), o
- *     cambia el import de arriba. Se recorta con object-cover: en móvil el marco
- *     es vertical (4/5) y en sm+ vuelve a 16/9.
+ *   - Texto (eyebrow, título, párrafos, fechas, alt): edítalo en content.ts → `seasonal`.
+ *   - Video: pon el nuevo en src/assets/temporada.mp4 (mismo nombre). Se
+ *     reproduce en bucle, sin sonido ni controles, y solo mientras la sección
+ *     está en pantalla. Conviene que sea corto (5–15 s) y ligero (< ~5 MB).
+ *   - Foto: src/assets/temporada.jpg (mismo nombre). Si hay video, la foto se
+ *     usa como poster (lo que se ve mientras carga) y como respaldo para
+ *     quien tiene activado "reducir movimiento". Si no hay video, se muestra
+ *     la foto sola.
+ *   - Ambos archivos son opcionales: se cargan con import.meta.glob, así que
+ *     el build no se rompe si falta alguno. Sin ninguno queda solo el marco.
+ *   - Se recortan con object-cover: en móvil el marco es vertical (4/5) y en
+ *     sm+ es 16/9.
  *   - El id ("temporada") es fijo para no romper el ancla del navbar.
  */
+
+// Devuelven {} si el archivo no existe (no rompe el build).
+const videoModules = import.meta.glob<string>("../assets/temporada.mp4", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+const imageModules = import.meta.glob<string>("../assets/temporada.jpg", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+const seasonalVideo: string | undefined = Object.values(videoModules)[0];
+const seasonalImage: string | undefined = Object.values(imageModules)[0];
+
 export function Seasonal({ t }: { t: Content }) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  // false en el prerender y hasta comprobar prefers-reduced-motion en el
+  // cliente: así el HTML inicial muestra la foto y no hay desajuste al hidratar.
+  const [allowVideo, setAllowVideo] = useState(false);
+
+  useEffect(() => {
+    if (!seasonalVideo) return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setAllowVideo(!mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  const showVideo = Boolean(seasonalVideo) && allowVideo;
+
+  // Reproducir solo cuando la sección está visible; pausar al salir.
+  useEffect(() => {
+    const video = videoRef.current;
+    const section = sectionRef.current;
+    if (!showVideo || !video || !section) return;
+
+    // React no siempre escribe `muted` en el HTML; sin él iOS bloquea el autoplay.
+    video.muted = true;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [showVideo]);
+
   return (
-    <section id="temporada" className="scroll-mt-20 bg-background py-16 sm:py-24">
+    <section
+      ref={sectionRef}
+      id="temporada"
+      className="scroll-mt-20 bg-background py-16 sm:py-24"
+    >
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold tracking-[0.2em] text-muted-foreground uppercase">
@@ -36,17 +103,32 @@ export function Seasonal({ t }: { t: Content }) {
         </div>
 
         <div className="mt-10 overflow-hidden rounded-3xl bg-secondary sm:mt-14">
-          {/* Marco de la foto: vertical (4/5) en móvil, 16/9 en sm+. */}
+          {/* Marco: vertical (4/5) en móvil, 16/9 en sm+. */}
           <div className="aspect-[4/5] w-full sm:aspect-16/9">
-            <img
-              src={seasonalImage}
-              alt={t.seasonal.alt}
-              width={1920}
-              height={1080}
-              loading="lazy"
-              decoding="async"
-              className="size-full object-cover"
-            />
+            {showVideo ? (
+              <video
+                ref={videoRef}
+                src={seasonalVideo}
+                poster={seasonalImage}
+                aria-label={t.seasonal.alt}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                className="size-full object-cover"
+              />
+            ) : seasonalImage ? (
+              <img
+                src={seasonalImage}
+                alt={t.seasonal.alt}
+                width={1920}
+                height={1080}
+                loading="lazy"
+                decoding="async"
+                className="size-full object-cover"
+              />
+            ) : null}
           </div>
         </div>
       </div>

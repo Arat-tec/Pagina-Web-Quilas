@@ -82,7 +82,7 @@ export const content = {
   es: {
     htmlLang: "es",
     nav: {
-      seasonal: "Xantolo",
+      seasonal: "Fin de año",
       rooms: "Habitaciones",
       attractions: "Atractivos",
       about: "Nosotros",
@@ -327,7 +327,7 @@ export const content = {
   en: {
     htmlLang: "en",
     nav: {
-      seasonal: "Xantolo",
+      seasonal: "Year's end",
       rooms: "Rooms",
       attractions: "Attractions",
       about: "About",

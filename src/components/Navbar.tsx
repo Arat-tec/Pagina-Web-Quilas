@@ -7,7 +7,11 @@ import logoQuilas_negro from "@/assets/logo_quilas_negro.png";
 import logoQuilas_blanco from "@/assets/logo_quilas_blanco.png";
 
 // Color de la festividad actual — cambiar aquí en cada temporada.
-const SEASONAL_LINK_COLOR = "#F97316";
+// Dos tonos del mismo color (contraste mínimo 3:1 sobre su fondo):
+//   - ON_LIGHT: sobre fondo crema (navbar con scroll y menú hamburguesa).
+//   - ON_DARK: sobre el hero oscuro (navbar transparente arriba de todo).
+const SEASONAL_LINK_COLOR_ON_LIGHT = "#C8283D";
+const SEASONAL_LINK_COLOR_ON_DARK = "#FF8A94";
 
 type NavbarProps = {
   t: Content;
@@ -73,7 +77,15 @@ export function Navbar({ t, lang, onToggleLang }: NavbarProps) {
                 <a
                   href={link.href}
                   onClick={(e) => goToSection(e, link.href)}
-                  style={link.seasonal ? { color: SEASONAL_LINK_COLOR } : undefined}
+                  style={
+                    link.seasonal
+                      ? {
+                          color: onSolid
+                            ? SEASONAL_LINK_COLOR_ON_LIGHT
+                            : SEASONAL_LINK_COLOR_ON_DARK,
+                        }
+                      : undefined
+                  }
                   className={cn(
                     "rounded-full px-3 py-2 transition-colors",
                     // Xantolo un paso más grande: la cursiva Garamond se ve más
@@ -140,7 +152,8 @@ export function Navbar({ t, lang, onToggleLang }: NavbarProps) {
                 <a
                   href={link.href}
                   onClick={(e) => goToSection(e, link.href)}
-                  style={link.seasonal ? { color: SEASONAL_LINK_COLOR } : undefined}
+                  // El panel desplegable siempre es bg-background (crema).
+                  style={link.seasonal ? { color: SEASONAL_LINK_COLOR_ON_LIGHT } : undefined}
                   className={cn(
                     "flex min-h-12 items-center rounded-lg px-2 hover:bg-secondary",
                     link.seasonal
